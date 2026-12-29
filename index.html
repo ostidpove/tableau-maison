@@ -208,7 +208,11 @@ h2{font-size:24px;line-height:1.1}
 <div id="sh" role="dialog" aria-label="Exporter la liste" hidden><div class="im"><img id="shi" alt="Liste d’épicerie en image"></div><p id="shm" role="status"></p><div><button id="shx">Fermer</button></div></div>
 
 <script>
-{
+// Si le code ne démarre pas, on le dit à l'écran au lieu de rester sur « Chargement ».
+window.addEventListener('error',function(e){var m=document.getElementById('calmsg');if(m&&!window.demarre&&e.message){m.hidden=false;m.textContent='L’app n’a pas démarré : '+e.message+' (ligne '+e.lineno+')'}});
+</script>
+<script>
+(function(){
 const $=i=>document.getElementById(i), DAY=864e5, N=7;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -610,7 +614,8 @@ setInterval(()=>awake(),3e4);
 // Rechargement chaque nuit pour prendre la dernière version de l'app (pas en mode vidéo : il faudrait retoucher l'écran).
 setInterval(()=>{const n=new Date();if(n.getHours()===4&&n.getMinutes()===0&&navigator.onLine&&!rolling())location.reload()},6e4);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+window.demarre=true;
+})();
 </script>
 </body>
 </html>
